@@ -13,4 +13,4 @@ outputs boxes + keypoints, not names. Numbering is a separate classification pro
 - Option C: pre-fill B's dropdown from acquisition metadata / orientation markers when present;
   never treated as truth.
 
-Decision: ____ (CTO). Default proceeding assumption: B + C-as-hint.
+Decision: **B** (CTO sign-off 2026-12-04). Teeth labeled by image position; dentist assigns/confirms FDI number in the Correct flow (tooth-number dropdown). C used only as a pre-fill hint when reliable metadata/orientation markers exist. A deferred pending DenPAR audit proof of trustworthy FDI labels.

@@ -1,5 +1,5 @@
 """DenPAR audit (brief priorities 1-2). Stdlib only. Usage:
-   python scripts/audit_denpar.py --dataset <dir-or-zip> [--out docs/BONE_DATASET_AUDIT.md]
+   python3 scripts/audit_denpar.py --dataset <dir-or-zip> [--out docs/BONE_DATASET_AUDIT.md]
 Probes structure/counts/annotation schema/tooth-ID presence/license. Never modifies the dataset."""
 import argparse, json, re, zipfile, collections
 from pathlib import Path
