@@ -484,3 +484,22 @@ async function loadHub() {
   renderTracker("#tracker-home", 0);
   icons();
 })();
+// --- P0 hardening: clinician token handling (appended by apply_p0_hardening.sh) ---
+(function () {
+  const _fetch = window.fetch.bind(window);
+  window.fetch = async (url, opts = {}) => {
+    const headers = new Headers(opts.headers || {});
+    const stored = localStorage.getItem("meckel_token");
+    if (stored) headers.set("X-Meckel-Token", stored);
+    let res = await _fetch(url, { ...opts, headers });
+    if (res.status === 401) {
+      const entered = prompt("Clinician access token required:");
+      if (entered) {
+        localStorage.setItem("meckel_token", entered);
+        headers.set("X-Meckel-Token", entered);
+        res = await _fetch(url, { ...opts, headers });
+      }
+    }
+    return res;
+  };
+})();

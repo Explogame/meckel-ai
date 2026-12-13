@@ -1,7 +1,7 @@
 fastapi>=0.110.0
 uvicorn>=0.29.0
 python-multipart>=0.0.9
-ultralytics>=8.2.0
+ultralytics==8.4.155  # pinned to version used for V1/V2 training logs
 opencv-python-headless>=4.9.0
 pillow>=10.3.0
 pyyaml>=6.0.1

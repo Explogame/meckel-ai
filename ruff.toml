@@ -1,0 +1,5 @@
+line-length = 120
+
+[lint]
+# Error-class rules first (syntax/undefined names); style rules expand in P1.
+select = ["E9", "F63", "F7", "F82"]

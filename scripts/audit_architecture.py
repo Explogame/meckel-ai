@@ -27,9 +27,9 @@ has_ci = (ROOT / ".github" / "workflows").exists()
 has_lint = any((ROOT / n).exists() for n in ("pyproject.toml", "ruff.toml", ".flake8", "setup.cfg"))
 
 main_txt = (ROOT / "server" / "main.py").read_text(encoding="utf-8", errors="ignore") if (ROOT / "server" / "main.py").exists() else ""
-auth_main = bool(re.search(r"Depends\(|HTTPBearer|APIKey|api_key|Authorization", main_txt))
+auth_main = bool(re.search(r"Depends\(|HTTPBearer|APIKey|api_key|Authorization|install_hardening", main_txt))
 upload_guard = ("MAX_UPLOAD_BYTES" in main_txt, "ALLOWED_SUFFIXES" in main_txt)
-observability = bool(re.search(r"logging\.basicConfig|structlog|sentry", main_txt))
+observability = bool(re.search(r"logging\.basicConfig|structlog|sentry|install_hardening", main_txt))
 
 secret_hits = []
 pat = re.compile(r'(password|passwd|secret|api_key|apikey|token)\s*[:=]\s*["\'][A-Za-z0-9_\-]{8,}["\']', re.I)

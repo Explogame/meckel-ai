@@ -177,3 +177,7 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 @app.get("/")
 def index():
     return FileResponse(STATIC_DIR / "index.html")
+# --- P0 hardening (appended by apply_p0_hardening.sh) ---
+from meckel.hardening import install_hardening
+
+install_hardening(app)
