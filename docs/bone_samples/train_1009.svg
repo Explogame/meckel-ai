@@ -4,6 +4,14 @@
 <rect x="475.0" y="34.0" width="188.0" height="610.0" fill="none" stroke="#FFFFFF" stroke-width="2"/>
 <polyline points="501.132,465.012 495.799,460.346 583.799,30.346" fill="none" stroke="#34C759" stroke-width="3"/>
 <text x="503.799" y="460.346" fill="#34C759" font-size="20">viewer_left: 0.8%</text>
+<polyline points="650.466,458.346 651.799,443.679 583.799,30.346" fill="none" stroke="#34C759" stroke-width="3"/>
+<text x="659.799" y="443.679" fill="#34C759" font-size="20">viewer_right: 3.3%</text>
 <rect x="666.0" y="122.0" width="190.0" height="593.0" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="689.132,531.679 741.799,301.013 791.799,128.346" fill="none" stroke="#34C759" stroke-width="3"/>
+<text x="749.799" y="301.013" fill="#34C759" font-size="20">viewer_left: 56.8%</text>
+<polyline points="841.132,521.012 799.261,139.063 791.799,128.346" fill="none" stroke="#34C759" stroke-width="3"/>
+<text x="807.261" y="139.063" fill="#34C759" font-size="20">viewer_right: 97.1%</text>
 <rect x="874.0" y="102.0" width="221.0" height="657.0" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="937.132,523.679 948.799,461.679 1056.365,108.127" fill="none" stroke="#34C759" stroke-width="3"/>
+<text x="956.799" y="461.679" fill="#34C759" font-size="20">viewer_left: 14.5%</text>
 </svg>

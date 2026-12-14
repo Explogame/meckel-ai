@@ -6,5 +6,9 @@
 <rect x="523.0" y="197.0" width="408.0" height="635.0" fill="none" stroke="#FFFFFF" stroke-width="2"/>
 <polyline points="667.799,697.527 552.42,336.391 561.071,347.925" fill="none" stroke="#FFD60A" stroke-width="3"/>
 <text x="560.42" y="336.391" fill="#FFD60A" font-size="20">viewer_left: 100.0%</text>
+<polyline points="871.799,514.194 772.963,367.496 626.854,204.7" fill="none" stroke="#34C759" stroke-width="3"/>
+<text x="780.963" y="367.496" fill="#34C759" font-size="20">viewer_right: 44.7%</text>
 <rect x="752.0" y="62.0" width="375.0" height="613.0" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="871.799,514.194 798.501,345.689 827.484,139.251" fill="none" stroke="#34C759" stroke-width="3"/>
+<text x="806.501" y="345.689" fill="#34C759" font-size="20">viewer_left: 46.6%</text>
 </svg>

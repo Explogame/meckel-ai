@@ -76,19 +76,33 @@ def convert(dataset: Path, out: Path):
             cejs, apexes = kp.get("CEJ_Points", []), kp.get("Apex_Points", [])
             lines = json.loads(bone_f.read_text(encoding="utf-8")).get("Bone_Lines", []) if bone_f.is_file() else []
             # gap -> crest line whose midpoint x lies in the gap
-            gaps = []
+            # Adjacent tooth bboxes OVERLAP in x, so gaps are defined by tooth CENTERS.
+            centers = [(b[0] + b[2]) / 2 for b in boxes]
+            gaps = [None] * (len(boxes) - 1)
+            used = set()
             for i in range(len(boxes) - 1):
-                gx1, gx2 = boxes[i][2], boxes[i + 1][0]
+                lo, hi = centers[i], centers[i + 1]
                 best, bestd = None, 1e9
-                for ln in lines:
-                    if not ln:
+                for li, ln in enumerate(lines):
+                    if not ln or li in used:
                         continue
                     mid = sum(p[0] for p in ln) / len(ln)
-                    if gx1 - 0.05 * (gx2 - gx1) <= mid <= gx2 + 0.05 * (gx2 - gx1):
-                        d = abs(mid - (gx1 + gx2) / 2)
+                    if lo <= mid <= hi:
+                        d = abs(mid - (lo + hi) / 2)
                         if d < bestd:
-                            best, bestd = ln, d
-                gaps.append(best)
+                            best, bestd = li, d
+                if best is not None:
+                    gaps[i] = lines[best]
+                    used.add(best)
+            # Fallback: unmatched lines go to the nearest gap center.
+            for li, ln in enumerate(lines):
+                if not ln or li in used or not gaps:
+                    continue
+                mid = sum(p[0] for p in ln) / len(ln)
+                gi = min(range(len(gaps)), key=lambda i: abs(mid - (centers[i] + centers[i + 1]) / 2))
+                if gaps[gi] is None:
+                    gaps[gi] = ln
+                    used.add(li)
             teeth = []
             label_lines = []
             for i, box in enumerate(boxes):

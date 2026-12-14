@@ -33,4 +33,7 @@ def test_duplicated_apex_single_root_both_sites():
         "left_cej": [0, 0, 2], "left_abc": [0, 20, 2], "left_apex": [0, 100, 2],
         "right_cej": [10, 0, 2], "right_abc": [10, 40, 2], "right_apex": [0, 100, 2]}}
     sites = tooth_sites(tooth)
-    assert sites[0]["rbl_pct"] == 20.0 and sites[1]["rbl_pct"] == 40.0
+    assert sites[0]["rbl_pct"] == 20.0
+    # Duplicated apex at x=0 vs right CEJ x=10 -> tilted right-site axis;
+    # orthogonal projection correctly yields 39.6 (not vertical 40.0).
+    assert abs(sites[1]["rbl_pct"] - 39.6) < 0.05
