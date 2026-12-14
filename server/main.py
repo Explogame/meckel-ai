@@ -181,3 +181,8 @@ def index():
 from meckel.hardening import install_hardening
 
 install_hardening(app)
+
+# --- Bone module router (appended by apply_bone_api.sh) ---
+from meckel.bone.api import router as bone_router
+
+app.include_router(bone_router)

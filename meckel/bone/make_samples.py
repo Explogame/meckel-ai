@@ -48,6 +48,8 @@ def main():
     a = ap.parse_args()
     pose, out = Path(a.pose), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    for old in list(out.glob('*.json')) + list(out.glob('*.svg')):
+        old.unlink()
     n = 0
     for split in ("train", "valid", "test"):
         for sc in sorted((pose / split / "sidecar").glob("*.json")):

@@ -8,7 +8,7 @@ import os
 import time
 import uuid
 
-PROTECTED_PREFIXES = ("/api/quality", "/api/predict", "/api/reviews", "/api/report")
+PROTECTED_PREFIXES = ("/api/quality", "/api/predict", "/api/reviews", "/api/report", "/api/bone/analyze")
 
 _log = logging.getLogger("meckel.request")
 

@@ -75,6 +75,8 @@ def convert(dataset: Path, out: Path):
             boxes = sorted(kp.get("bboxes", []), key=lambda b: b[0])
             cejs, apexes = kp.get("CEJ_Points", []), kp.get("Apex_Points", [])
             lines = json.loads(bone_f.read_text(encoding="utf-8")).get("Bone_Lines", []) if bone_f.is_file() else []
+            if not bone_f.is_file():
+                stats["images_without_bone"] += 1
             # gap -> crest line whose midpoint x lies in the gap
             # Adjacent tooth bboxes OVERLAP in x, so gaps are defined by tooth CENTERS.
             centers = [(b[0] + b[2]) / 2 for b in boxes]
@@ -103,6 +105,7 @@ def convert(dataset: Path, out: Path):
                 if gaps[gi] is None:
                     gaps[gi] = ln
                     used.add(li)
+            stats["gaps_unmatched"] += sum(1 for g in gaps if g is None)
             teeth = []
             label_lines = []
             for i, box in enumerate(boxes):
@@ -170,6 +173,19 @@ def main():
     a = ap.parse_args()
     stats = convert(Path(a.dataset).expanduser(), Path(a.out))
     print("conversion stats:", dict(sorted(stats.items())))
+    rep = Path("docs/BONE_CONVERSION_REPORT.md")
+    rep.write_text(
+        "# DenPAR -> YOLO-Pose conversion report\n\n"
+        + "\n".join(f"- {k}: {v}" for k, v in sorted(stats.items()))
+        + "\n\n## Association rules\n"
+        "- CEJ/apex assigned by point-in-bbox (2% margin); left/right by x.\n"
+        "- Single CEJ -> nearer side; single apex duplicated to both sites (one anatomical apex).\n"
+        "- Crest lines matched to gaps between tooth CENTERS (bboxes overlap in x); nearest-gap fallback.\n"
+        "- min-x line endpoint -> left tooth viewer-right site; max-x -> right tooth viewer-left site.\n"
+        "- Outer sites and unmatched gaps -> visibility 0 (unassessable). Border-cut apex -> 0.\n"
+        "- gaps_unmatched counts gaps with no crest line: source annotated only clearly identifiable crests.\n",
+        encoding="utf-8")
+    print(f"Wrote {rep}")
 
 
 if __name__ == "__main__":
