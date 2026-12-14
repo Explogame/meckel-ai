@@ -19,6 +19,8 @@ from pathlib import Path
 
 SPLITS = {"Training": "train", "Validation": "valid", "Testing": "test"}
 KPT = ["left_cej", "left_abc", "left_apex", "right_cej", "right_abc", "right_apex"]
+# Horizontal flip swaps viewer-left/right triplets (brief section 7).
+FLIP_IDX = [3, 4, 5, 0, 1, 2]
 
 
 def dims_from_bone_coco(bone_dir: Path):
@@ -162,7 +164,7 @@ def convert(dataset: Path, out: Path):
             stats[f"images_{split}"] += 1
     (out / "data.yaml").write_text(
         f"path: {out.resolve()}\ntrain: train/images\nval: valid/images\ntest: test/images\n"
-        "kpt_shape: [6, 3]\nflip_idx: [3, 4, 5, 0, 1, 2]\nnames:\n  0: tooth\n", encoding="utf-8")
+        "kpt_shape: [6, 3]\nflip_idx: {flip}\nnames:\n  0: tooth\n".replace("{flip}", str(FLIP_IDX)), encoding="utf-8")
     return stats
 
 
