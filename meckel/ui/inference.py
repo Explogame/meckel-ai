@@ -33,6 +33,9 @@ class Detection:
     y2: int
 
 
+from meckel.io.overlap import conflict_pairs
+
+
 def load_model(weights_path: str | Path) -> YOLO:
     path = Path(weights_path)
     if not path.is_file():
@@ -41,6 +44,20 @@ def load_model(weights_path: str | Path) -> YOLO:
             "Copy best.pt from your training run into weights/ first."
         )
     return YOLO(str(path))
+
+
+def _suppress_cross_class_conflicts(detections):
+    """A region cannot be both caries and periapical; keep higher confidence."""
+    if len(detections) < 2:
+        return detections
+    xyxy = [(d.x1, d.y1, d.x2, d.y2) for d in detections]
+    classes = [d.class_name for d in detections]
+    removed = set()
+    for i, j in conflict_pairs(xyxy, classes, 0.2, 0.6):
+        if i in removed or j in removed:
+            continue
+        removed.add(j if detections[i].confidence >= detections[j].confidence else i)
+    return [d for k, d in enumerate(detections) if k not in removed]
 
 
 def run_detection(
@@ -95,6 +112,7 @@ def run_detection(
             )
 
     detections.sort(key=lambda d: d.confidence, reverse=True)
+    detections = _suppress_cross_class_conflicts(detections)
     for idx, det in enumerate(detections, start=1):
         det.detection_id = idx
 

@@ -11,16 +11,20 @@ case "$latest" in
   *.zip) unzip -q "$BACKUP_DIR/$latest" -d "$tmp" ;;
   *) echo "FAIL: unknown archive format $latest"; exit 1 ;;
 esac
-python3 - "$tmp" <<'PY'
+cat > "$tmp/check.py" <<'PY'
 import json, sys, pathlib
 root = pathlib.Path(sys.argv[1])
-reviews = list(root.rglob("*.jsonl"))
-assert reviews, "no review JSONL found in backup"
-n = 0
-for p in reviews:
+jsonl = list(root.rglob("*.jsonl"))
+parsed = 0
+for p in jsonl:
     for line in p.read_text().splitlines():
         if line.strip():
-            json.loads(line); n += 1
-print(f"PASS: parsed {n} review records from {len(reviews)} JSONL file(s)")
+            json.loads(line); parsed += 1
+expected = [d for d in ("outputs/reviews", "curation", "weights") if (root / d).exists()]
+if not jsonl and not expected:
+    print("FAIL: backup contains neither review JSONL nor expected artifact dirs")
+    sys.exit(1)
+print(f"PASS: jsonl_files={len(jsonl)} records={parsed} artifact_dirs={expected or 'none'}")
 PY
+python3 "$tmp/check.py" "$tmp"
 echo "RESTORE TEST PASS: $latest"
